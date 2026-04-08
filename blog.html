@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOKO-blog</title>
+    <style>
+      :root {
+        --text: #333333;
+        --accent: #2e8b84;
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        --border: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        background: var(--bg);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+          "Yu Gothic", sans-serif;
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+      }
+
+      .site-header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .site-header-inner {
+        padding: 40px 0;
+      }
+
+      .site-title {
+        margin: 0;
+        font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+        line-height: 1.3;
+        letter-spacing: 0.02em;
+      }
+
+      .site-title span {
+        color: var(--accent);
+      }
+
+      .site-subtitle {
+        margin: 10px 0 0;
+        color: #555555;
+        font-size: 0.98rem;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+        gap: 32px;
+        padding: 40px 0 64px;
+      }
+
+      .post-list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .post-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+
+      .post-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.84rem;
+        color: #666666;
+      }
+
+      .category-badge {
+        display: inline-block;
+        border: 1px solid color-mix(in srgb, var(--accent) 28%, white);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .post-title {
+        margin: 12px 0 10px;
+        font-size: 1.25rem;
+        line-height: 1.4;
+      }
+
+      .post-excerpt {
+        margin: 0;
+        color: #4b5563;
+      }
+
+      .post-link {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--accent);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .sidebar {
+        display: grid;
+        gap: 20px;
+        align-content: start;
+      }
+
+      .widget {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .widget h2 {
+        margin: 0 0 14px;
+        font-size: 1.03rem;
+      }
+
+      .widget-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .widget-list a:hover {
+        color: var(--accent);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .site-footer p {
+        margin: 0;
+        padding: 22px 0;
+        color: #666666;
+        text-align: center;
+        font-size: 0.88rem;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding-top: 28px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .site-header-inner {
+          padding: 28px 0;
+        }
+
+        .post-card,
+        .widget {
+          border-radius: 12px;
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <h1 class="site-title"><span>YOKO</span>-blog</h1>
+        <p class="site-subtitle">副業webライターヨウスケ</p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section aria-label="記事一覧" class="post-list">
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="category-badge">サッカー</span>
+            <time datetime="2026-04-01">2026.04.01</time>
+          </div>
+          <h2 class="post-title">ポゼッション重視の戦術が試合に与える3つの効果</h2>
+          <p class="post-excerpt">
+            ボール保持率だけでは語れない、試合の主導権や守備の安定にどうつながるのかをデータと実例で解説します。
+          </p>
+          <a class="post-link" href="#">続きを読む</a>
+        </article>
+
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="category-badge">企業分析</span>
+            <time datetime="2026-03-28">2026.03.28</time>
+          </div>
+          <h2 class="post-title">決算資料の読み方入門：最初に見るべき指標とは？</h2>
+          <p class="post-excerpt">
+            売上高・営業利益・キャッシュフローのつながりを押さえ、短時間で企業の状態を把握する流れを紹介します。
+          </p>
+          <a class="post-link" href="#">続きを読む</a>
+        </article>
+
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="category-badge">サッカー</span>
+            <time datetime="2026-03-24">2026.03.24</time>
+          </div>
+          <h2 class="post-title">試合観戦を10倍楽しむための注目ポイント</h2>
+          <p class="post-excerpt">
+            フォーメーション変化、選手間距離、交代タイミングの見方を押さえて、観戦体験を一段深くするヒントをまとめました。
+          </p>
+          <a class="post-link" href="#">続きを読む</a>
+        </article>
+      </section>
+
+      <aside class="sidebar" aria-label="サイドバー">
+        <section class="widget" aria-label="最近の投稿">
+          <h2>最近の投稿</h2>
+          <ul class="widget-list">
+            <li><a href="#">ポゼッション重視の戦術が試合に与える3つの効果</a></li>
+            <li><a href="#">決算資料の読み方入門：最初に見るべき指標とは？</a></li>
+            <li><a href="#">試合観戦を10倍楽しむための注目ポイント</a></li>
+          </ul>
+        </section>
+
+        <section class="widget" aria-label="カテゴリ">
+          <h2>カテゴリ</h2>
+          <ul class="widget-list">
+            <li><a href="#">サッカー</a></li>
+            <li><a href="#">企業分析</a></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 YOKO-blog. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
