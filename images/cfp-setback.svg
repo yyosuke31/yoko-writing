@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif" text-anchor="middle" fill="#333333">
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="4" y="12" width="330" height="68" fill="#dff0ee"/>
+  <rect x="4" y="80" width="330" height="24" fill="#f3b9ab"/>
+  <rect x="4" y="104" width="330" height="132" fill="#d9dce1"/>
+  <rect x="4" y="236" width="330" height="24" fill="#f3b9ab"/>
+  <rect x="4" y="260" width="330" height="68" fill="#dff0ee"/>
+  <g stroke="#333333" stroke-width="2"><path d="M4 104H334M4 236H334"/></g>
+  <path d="M4 170H334" stroke="#777777" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="169" y="52" font-size="17" font-weight="700">向かいの敷地</text>
+  <text x="169" y="98" font-size="16" font-weight="700" fill="#8f2f1d">セットバック</text>
+  <text x="169" y="144" font-size="17" font-weight="700">今の道路（幅員3m）</text>
+  <text x="169" y="194" font-size="15">道路の中心線</text>
+  <text x="169" y="254" font-size="16" font-weight="700" fill="#8f2f1d">セットバック</text>
+  <text x="169" y="300" font-size="17" font-weight="700">自分の敷地</text>
+  <g stroke="#333333" stroke-width="2" fill="none">
+    <path d="M342 80H354M342 104H354M342 236H354M342 260H354M348 80V260"/>
+    <path d="M430 80H442M430 260H442M436 80V260"/>
+  </g>
+  <g font-size="16" font-weight="700">
+    <text x="386" y="98" fill="#b0402b">0.5m</text>
+    <text x="386" y="176">3m</text>
+    <text x="386" y="254" fill="#b0402b">0.5m</text>
+    <text x="460" y="176">4m</text>
+  </g>
+</svg>
