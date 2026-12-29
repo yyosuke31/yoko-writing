@@ -36,3 +36,5 @@
 .post-title a:hover { color: var(--accent); }
 .post-excerpt { margin: 0; font-size: 0.92rem; color: #4b5563; }
 @media (max-width: 600px) { .post-card { border-radius: 12px; padding: 16px; } }
+.figure { margin: 18px 0 24px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.figure img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }

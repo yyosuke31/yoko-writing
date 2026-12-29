@@ -38,7 +38,7 @@ def inline(text):
     if "[[" in text:
         raise BuildError(f"Obsidianの内部リンク [[ ]] が残っています: {text}")
     if "![" in text:
-        raise BuildError(f"画像には対応していません: {text}")
+        raise BuildError(f"画像は ![説明](/images/ファイル名) を1行だけで書いてください: {text}")
     out = []
     for i, part in enumerate(re.split(r"`([^`]+)`", text)):
         if i % 2:
@@ -70,6 +70,11 @@ def markdown(lines, mistakes):
             if level not in (2, 3):
                 raise BuildError(f"見出しは ## か ### だけ使えます: {line}")
             out.append(f"<h{level}>{inline(m[2].strip())}</h{level}>")
+            i += 1
+        elif m := re.fullmatch(r"!\[([^\]]+)\]\((/images/[^)\s]+)\)\s*", line):
+            if not (ROOT / m[2].lstrip("/")).is_file():
+                raise BuildError(f"画像がありません: {m[2]}")
+            out.append(f'<figure class="figure"><img src="{esc(m[2])}" alt="{esc(m[1])}" /></figure>')
             i += 1
         elif line.startswith(">"):
             block = []

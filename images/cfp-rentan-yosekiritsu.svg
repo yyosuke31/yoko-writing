@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif" text-anchor="middle" fill="#333333">
+  <rect width="480" height="290" fill="#ffffff"/>
+  <text x="264" y="26" font-size="17" font-weight="700">連担：全体を一つの敷地とみなす</text>
+  <rect x="4" y="44" width="80" height="170" fill="#d9dce1"/>
+  <rect x="444" y="44" width="32" height="170" fill="#d9dce1"/>
+  <rect x="84" y="44" width="216" height="170" fill="#fbe3dd"/>
+  <rect x="300" y="44" width="144" height="170" fill="#dff0ee"/>
+  <line x1="300" y1="44" x2="300" y2="214" stroke="#777777" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="85.5" y="45.5" width="357" height="167" fill="none" stroke="#333333" stroke-width="3"/>
+  <text x="44" y="124" font-size="16">道路</text>
+  <text x="44" y="148" font-size="18" font-weight="700">10m</text>
+  <text x="460" y="124" font-size="14">道路</text>
+  <text x="460" y="146" font-size="15" font-weight="700">4m</text>
+  <text x="192" y="88" font-size="18" font-weight="700">A敷地</text>
+  <text x="192" y="120" font-size="16">商業地域</text>
+  <text x="192" y="148" font-size="16">300㎡</text>
+  <text x="192" y="176" font-size="16">指定400%</text>
+  <text x="372" y="88" font-size="18" font-weight="700">B敷地</text>
+  <text x="372" y="120" font-size="16">第一種住居地域</text>
+  <text x="372" y="148" font-size="16">200㎡</text>
+  <text x="372" y="176" font-size="16">指定300%</text>
+  <g stroke="#b0402b" stroke-width="3" fill="none">
+    <path d="M44 220V242H372V226"/>
+    <path d="M192 242V226"/>
+  </g>
+  <path d="M185 228L192 217L199 228ZM365 228L372 217L379 228Z" fill="#b0402b"/>
+  <text x="240" y="272" font-size="17" font-weight="700" fill="#b0402b">広い方の10mを、A・B両方の計算に使う</text>
+</svg>
