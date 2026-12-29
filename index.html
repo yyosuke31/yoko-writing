@@ -37,6 +37,11 @@
       }
       .post-title { margin: 12px 0 10px; font-size: 1.25rem; line-height: 1.4; }
       .post-link { display: inline-block; margin-top: 8px; color: var(--accent); font-size: 0.92rem; font-weight: 700; }
+      .post-title a:hover { color: var(--accent); }
+      .post-excerpt { margin: 0; font-size: 0.92rem; color: #4b5563; }
+      .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+      .section-head h2 { margin: 0; font-size: 1.15rem; }
+      .section-head:not(:first-child) { margin-top: 20px; }
       .sidebar { display: grid; gap: 20px; align-content: start; }
       .widget { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
       .widget h2 { margin: 0 0 14px; font-size: 1.03rem; }
@@ -58,6 +63,8 @@
 
     <main class="container layout">
       <section aria-label="記事一覧" class="post-list">
+        <!-- cfp:start（_tools/build.py が自動生成。直接編集しない） -->
+        <!-- cfp:end -->
         <article class="post-card"><div class="post-meta"><span class="category-badge">サッカー</span><time datetime="2024-06-16">2024.06.16</time></div><h2 class="post-title">EURO2024のイングランド代表</h2><a class="post-link" href="threelions-euro2024/">続きを読む</a></article>
         <article class="post-card"><div class="post-meta"><span class="category-badge">サッカー</span><time datetime="2024-06-09">2024.06.09</time></div><h2 class="post-title">ソル・キャンベル「トッテナム→アーセナル」禁断移籍の末路</h2><a class="post-link" href="sol-campbell/">続きを読む</a></article>
         <article class="post-card"><div class="post-meta"><span class="category-badge">サッカー</span><time datetime="2023-10-24">2023.10.24</time></div><h2 class="post-title">Jリーグのネーミングライツをもつ上場企業リスト</h2><a class="post-link" href="naming-rights/">続きを読む</a></article>
@@ -75,16 +82,17 @@
         <section class="widget" aria-label="最近の投稿">
           <h2>最近の投稿</h2>
           <ul class="widget-list">
-            <li><a href="threelions-euro2024/">EURO2024のイングランド代表</a></li>
-            <li><a href="sol-campbell/">ソル・キャンベル「トッテナム→アーセナル」禁断移籍の末路</a></li>
-            <li><a href="naming-rights/">Jリーグのネーミングライツをもつ上場企業リスト</a></li>
-            <li><a href="premierleague-owner/">プレミアリーグ オーナー一覧/資産ランキング(2023-24シーズン)</a></li>
-            <li><a href="article-history_arsenal/">アーセナルのロゴの歴史</a></li>
+            <li><a href="/threelions-euro2024/">EURO2024のイングランド代表</a></li>
+            <li><a href="/sol-campbell/">ソル・キャンベル「トッテナム→アーセナル」禁断移籍の末路</a></li>
+            <li><a href="/naming-rights/">Jリーグのネーミングライツをもつ上場企業リスト</a></li>
+            <li><a href="/premierleague-owner/">プレミアリーグ オーナー一覧/資産ランキング(2023-24シーズン)</a></li>
+            <li><a href="/dazn-advertisement/">有料のDAZN（ダゾーン）で広告が流れるのはなぜ？</a></li>
           </ul>
         </section>
         <section class="widget" aria-label="カテゴリ">
           <h2>カテゴリ</h2>
           <ul class="widget-list">
+            <li><a href="/cfp/">CFP®試験の勉強記録</a></li>
             <li><a href="#">サッカー</a></li>
             <li><a href="#">企業分析</a></li>
           </ul>

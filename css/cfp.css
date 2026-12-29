@@ -1,0 +1,38 @@
+/* CFP学習ログ用。article.css の後に読み込む */
+.site-title { font-weight: 700; }
+.article-body h3 { margin: 1.6em 0 0.6em; font-size: 1.08rem; }
+.article-body ol { color: #4b5563; padding-left: 1.4rem; }
+.article-body a { color: var(--accent); text-decoration: underline; }
+.article-body code { background: #f3f4f6; border-radius: 4px; padding: 2px 6px; font-size: 0.92em; }
+.article-body blockquote { margin: 0 0 1.1em; padding-left: 14px; border-left: 3px solid var(--border); }
+.table-scroll { overflow-x: auto; }
+
+.callout { margin: 24px 0; padding: 18px 20px 6px; border-radius: 12px; }
+.callout-mistake { background: #fdf3f1; border: 1px solid #efc9c1; scroll-margin-top: 16px; }
+.callout-point { background: #eff7f6; border: 1px solid #c3dedb; }
+.article-body .callout-label { margin: 0; font-size: 0.78rem; font-weight: 700; }
+.article-body .callout-mistake .callout-label { color: #b0402b; }
+.article-body .callout-point .callout-label { color: #1f6d67; }
+.article-body .callout h3 { margin: 2px 0 0.7em; }
+
+.note { margin: 32px 0 0; font-size: 0.82rem; color: #666666; }
+.pager { flex-wrap: wrap; }
+
+.cfp-index { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.cfp-index h2 { margin: 0; font-size: 1.25rem; }
+.cfp-index .article-card h3 { margin: 1.2em 0 0.4em; font-size: 1rem; }
+.cfp-index .section-title { margin-top: 12px; }
+.subject-list, .mistake-list { margin: 0; padding: 0; list-style: none; }
+.subject-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); }
+.status { flex-shrink: 0; border-radius: 999px; padding: 3px 12px; font-size: 0.78rem; font-weight: 700; background: #f3f4f6; color: #666666; }
+.status-passed { background: var(--accent); color: #ffffff; }
+.status-active { background: #e3f1f0; color: #1f6d67; }
+.mistake-list li { padding: 6px 0; }
+.mistake-list a { color: #b0402b; font-weight: 700; }
+.mistake-list time { margin-left: 6px; font-size: 0.8rem; color: #666666; white-space: nowrap; }
+
+.post-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.cfp-index .post-title { margin: 12px 0 8px; font-size: 1.15rem; line-height: 1.4; }
+.post-title a:hover { color: var(--accent); }
+.post-excerpt { margin: 0; font-size: 0.92rem; color: #4b5563; }
+@media (max-width: 600px) { .post-card { border-radius: 12px; padding: 16px; } }

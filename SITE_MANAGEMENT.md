@@ -1,6 +1,6 @@
 # YOKO-writing サイト管理メモ
 
-最終更新: 2026年4月12日
+最終更新: 2026年12月30日
 
 ---
 
@@ -52,6 +52,21 @@ push後、GitHub Pagesが自動で再デプロイ（通常1〜2分）
 
 ---
 
+## CFP学習ログの更新
+
+記事の元データは `_cfp/posts/*.md`、課目の進捗は `_cfp/status.json`。`cfp/` 以下は自動生成なので直接編集しない。
+
+1. Claude Code にObsidianのメモを貼り、「CFPの記事にして」と頼む（書き方のルールは `.claude/skills/cfp-post/SKILL.md`）
+2. 内容を確認して `main` にpushすると公開
+
+手で直す場合は `_cfp/posts/` のMarkdownを編集し、`python3 _tools/build.py` を実行してからコミットする。
+記事ページ、`/cfp/`、トップのCFP欄、全ページの「最近の投稿」がまとめて更新される。
+
+**このリポジトリは公開。** 生メモは `_memo/`（git管理外）に置き、コミットしない。
+サッカーなどの記事を手で追加するときは、トップに記事カードを足してからビルドすると「最近の投稿」に反映される。
+
+---
+
 ## リポジトリのファイル構成
 
 ```
@@ -60,7 +75,11 @@ yoko-blog-deploy/
 ├── index.html                     # トップページ（記事一覧）
 ├── blog.html                      # ブログページ（未使用）
 ├── css/
-│   └── article.css                # 全記事共通のCSS
+│   ├── article.css                # 全記事共通のCSS
+│   └── cfp.css                    # CFP学習ログ用のCSS
+├── _cfp/                          # CFP記事の元データ（サイトには出ない）
+├── _tools/build.py                # CFP記事の生成スクリプト
+├── cfp/                           # 自動生成されたCFPページ
 ├── images/                        # アイキャッチ画像
 │   ├── Cover.jpg                  # article-history_arsenal用
 │   ├── Cover.png                  # threelions-euro2024用
