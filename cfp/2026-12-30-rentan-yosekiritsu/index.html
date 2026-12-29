@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>連担なのに、敷地ごとの道路幅員で容積率を計算してしまった | YOKO-writing</title>
+    <meta name="description" content="CFP®試験の不動産で、連担建築物設計制度の容積率計算を間違えました。用途地域が分かれた2つの敷地で、どの前面道路の幅員を使うのかを、計算例で整理しています。" />
+    <link rel="canonical" href="https://yoko-writing.com/cfp/2026-12-30-rentan-yosekiritsu/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="YOKO-writing" />
+    <meta property="og:title" content="連担なのに、敷地ごとの道路幅員で容積率を計算してしまった" />
+    <meta property="og:description" content="CFP®試験の不動産で、連担建築物設計制度の容積率計算を間違えました。用途地域が分かれた2つの敷地で、どの前面道路の幅員を使うのかを、計算例で整理しています。" />
+    <meta property="og:url" content="https://yoko-writing.com/cfp/2026-12-30-rentan-yosekiritsu/" />
+    <link rel="stylesheet" href="/css/article.css" />
+    <link rel="stylesheet" href="/css/cfp.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <p class="site-title"><a href="/"><span>YOKO</span>-writing</a></p>
+        <p class="site-subtitle">副業webライターヨウスケ</p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <article class="article-card" aria-label="ブログ記事">
+        <div class="post-meta">
+          <span class="category-badge">CFP・不動産</span>
+          <time datetime="2026-12-30">2026.12.30</time>
+        </div>
+        <h1 class="article-title">連担なのに、敷地ごとの道路幅員で容積率を計算してしまった</h1>
+        <div class="article-body">
+<p>CFP®試験の不動産で、連担建築物設計制度を勉強しました。隣り合う敷地を、同一の敷地にあるとみなして建築規制を適用できる制度です。用途地域が分かれた土地の計算問題で間違えました。</p>
+<section class="callout callout-mistake" id="mistake-1"><p class="callout-label">間違えたポイント</p><h3>連担なのに、各敷地が接する道路の幅員だけで容積率を計算した</h3>
+<p><strong>自分の考え</strong>：それぞれの敷地の容積率には、その敷地が面している道路の幅員しか使えない。</p>
+<p><strong>正しくは</strong>：全体を一つの敷地とみなすので、直接は接していない敷地の計算にも、もう一方の敷地が接する広い道路の幅員を使う。</p>
+<p><strong>間違えた理由</strong>：連担になっているのに、敷地を別々のものとして計算を進めてしまった。</p>
+<p><strong>次はこう解く</strong>：連担と書かれていたら、まず敷地の境界線を消して考える。全体が接する道路のうち、一番広い幅員を両方の計算に使う。</p>
+</section>
+<h2>計算例で確かめる</h2>
+<p>数字を自分で決めて、解き直してみます。</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>用途地域</th><th>敷地面積</th><th>指定容積率</th><th>接する道路</th></tr></thead><tbody><tr><td>A敷地</td><td>商業地域</td><td>300㎡</td><td>400%</td><td>10m</td></tr><tr><td>B敷地</td><td>第一種住居地域</td><td>200㎡</td><td>300%</td><td>4m</td></tr></tbody></table></div>
+<p>前面道路の幅員が12m未満のときは、幅員に係数を掛けた数値と指定容積率を比べ、小さい方を使います。ここでは係数を、商業地域は6/10、第一種住居地域は4/10とします。</p>
+<h3>間違えた計算：B敷地に4mを使う</h3>
+<ul><li><strong>A敷地</strong>：10m × 6/10 ＝ 600% → 指定の400%を使う → 1,200㎡</li><li><strong>B敷地</strong>：4m × 4/10 ＝ 160% → 160%を使う → 320㎡</li><li><strong>合計</strong>：1,520㎡</li></ul>
+<h3>正しい計算：B敷地にも10mを使う</h3>
+<ul><li><strong>A敷地</strong>：10m × 6/10 ＝ 600% → 指定の400%を使う → 1,200㎡</li><li><strong>B敷地</strong>：10m × 4/10 ＝ 400% → 指定の300%を使う → 600㎡</li><li><strong>合計</strong>：1,800㎡</li></ul>
+<p>B敷地に使う幅員を間違えただけで、延べ面積の上限が280㎡も小さくなりました。</p>
+<p>一つの敷地とみなしても、<strong>指定容積率と係数は用途地域ごとに分けたまま</strong>です。共通にするのは道路の幅員だけ、と整理しました。</p>
+<h2>この制度のメリット</h2>
+<p>計算例のとおり、バラバラに計算するよりも、まとめて計算した方が土地を有効に活用できます。建物の高層化や、オープンスペースの確保がしやすくなります。</p>
+<p>なお、実際に制度を使うには特定行政庁の認定が必要で、自治体ごとの基準もあります。</p>
+<h2>余談：なぜ「連たん」とひらがなで書くのか</h2>
+<p>「連担なのに、なぜひらがな表記なんだ」という点も気になりました。</p>
+<p>はっきりした答えを示す公的な資料は見つかりませんでした。「れんたん」には「連坦」「連檐」という書き方もあり、「坦」も「檐」も常用漢字ではありません。そのため、ひらがなが使われるようになったのではないかと考えています。</p>
+<section class="callout callout-point"><p class="callout-label">覚えること</p><h3>連担の容積率は「幅員は共通、係数と指定容積率は別々」</h3>
+<p>全体で一番広い前面道路の幅員を使い、用途地域ごとに上限を計算して合計します。</p>
+</section>
+        </div>
+        <p class="note">CFP®資格審査試験に向けた個人の学習記録です。制度や税率は記事の日付時点のもので、正確さは保証できません。実際の判断には公的機関の最新情報をご確認ください。</p>
+        <nav class="pager" aria-label="前後の記事リンク">
+          <a href="/cfp/">CFP®試験の勉強記録 一覧</a>
+        </nav>
+      </article>
+
+      <aside class="sidebar" aria-label="サイドバー">
+        <section class="widget" aria-label="最近の投稿">
+          <h2>最近の投稿</h2>
+          <ul class="widget-list">
+            <li><a href="/threelions-euro2024/">EURO2024のイングランド代表</a></li>
+            <li><a href="/sol-campbell/">ソル・キャンベル「トッテナム→アーセナル」禁断移籍の末路</a></li>
+            <li><a href="/naming-rights/">Jリーグのネーミングライツをもつ上場企業リスト</a></li>
+            <li><a href="/premierleague-owner/">プレミアリーグ オーナー一覧/資産ランキング(2023-24シーズン)</a></li>
+            <li><a href="/dazn-advertisement/">有料のDAZN（ダゾーン）で広告が流れるのはなぜ？</a></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 YOKO-writing. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
