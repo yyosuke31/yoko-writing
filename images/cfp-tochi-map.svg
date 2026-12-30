@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif" text-anchor="middle" fill="#333333">
+  <rect width="480" height="330" fill="#ffffff"/>
+  <rect x="44" y="12" width="428" height="150" fill="#dff0ee"/>
+  <rect x="44" y="170" width="428" height="96" fill="#fdf3f1"/>
+  <g font-size="16" font-weight="700">
+    <text x="22" y="62" fill="#1f6d67">土<tspan x="22" dy="20">地</tspan><tspan x="22" dy="20">を</tspan><tspan x="22" dy="20">残</tspan><tspan x="22" dy="20">す</tspan></text>
+    <text x="22" y="194" fill="#b0402b">一<tspan x="22" dy="20">部</tspan><tspan x="22" dy="20">手</tspan><tspan x="22" dy="20">放</tspan></text>
+  </g>
+  <g fill="#ffffff" stroke="#2e8b84" stroke-width="2">
+    <rect x="54" y="52" width="124" height="70" rx="8"/><rect x="198" y="52" width="120" height="70" rx="8"/><rect x="338" y="52" width="124" height="70" rx="8"/>
+  </g>
+  <rect x="54" y="184" width="124" height="70" rx="8" fill="#ffffff" stroke="#b0402b" stroke-width="2"/>
+  <g font-size="17" font-weight="700"><text x="116" y="82">定期借地権</text><text x="258" y="82">土地信託</text><text x="400" y="82">事業受託</text><text x="116" y="214">等価交換</text></g>
+  <g font-size="14"><text x="116" y="106">土地を貸すだけ</text><text x="258" y="106">信託銀行が運営</text><text x="400" y="106">自分で借りて建てる</text><text x="116" y="238">土地と建物を交換</text></g>
+  <path d="M50 284H458" stroke="#333333" stroke-width="3"/><path d="M456 276L472 284L456 292Z"/>
+  <g font-size="15" font-weight="700"><text x="50" y="314" text-anchor="start">リスク・儲け 小</text><text x="470" y="314" text-anchor="end">リスク・儲け 大</text></g>
+</svg>

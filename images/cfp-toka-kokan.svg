@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif" text-anchor="middle" fill="#333333">
+  <rect width="480" height="350" fill="#ffffff"/>
+  <text x="84" y="32" font-size="18" font-weight="700">① 出し合う</text>
+  <text x="340" y="32" font-size="18" font-weight="700">② 出した割合で分ける</text>
+  <rect x="8" y="60" width="152" height="96" rx="8" fill="#dff0ee" stroke="#2e8b84" stroke-width="2"/>
+  <rect x="8" y="184" width="152" height="96" rx="8" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+  <g font-size="17" font-weight="700"><text x="84" y="90">地主</text><text x="84" y="214">デベロッパー</text></g>
+  <g font-size="16"><text x="84" y="116">土地</text><text x="84" y="140">4億円分</text><text x="84" y="240">建設資金</text><text x="84" y="264">6億円</text></g>
+  <path d="M170 168H196" stroke="#333333" stroke-width="4"/><path d="M194 157L214 168L194 179Z"/>
+  <rect x="228" y="50" width="224" height="92" fill="#dff0ee"/>
+  <rect x="228" y="142" width="224" height="138" fill="#e5e7eb"/>
+  <path d="M228 73H452M228 96H452M228 119H452M228 165H452M228 188H452M228 211H452M228 234H452M228 257H452" stroke="#ffffff" stroke-width="2"/>
+  <path d="M228 142H452" stroke="#333333" stroke-width="3" stroke-dasharray="7 5"/>
+  <rect x="228" y="50" width="224" height="230" fill="none" stroke="#333333" stroke-width="3"/>
+  <rect x="270" y="78" width="140" height="36" fill="#dff0ee"/><rect x="258" y="193" width="164" height="36" fill="#e5e7eb"/>
+  <text x="340" y="102" font-size="17" font-weight="700">地主の分 40%</text>
+  <text x="340" y="217" font-size="17" font-weight="700">デベの分 60%</text>
+  <path d="M214 280H466V308H214Z" fill="#e8dcc4" stroke="#333333" stroke-width="2"/>
+  <text x="340" y="300" font-size="15" font-weight="700">土地の権利も 4：6 で共有</text>
+  <text x="240" y="336" font-size="15">地主は建設資金を借りずに、建物の一部を持てる</text>
+</svg>
