@@ -157,11 +157,14 @@ def load_post(path, subjects):
             raise BuildError(f"{key} がありません")
     if meta["subject"] not in subjects:
         raise BuildError(f"subject は {' / '.join(subjects)} のどれかにしてください")
+    if not meta.get("order", "1").isdigit():
+        raise BuildError("order は数字にしてください（同じ日の何本目か）")
     mistakes = []
     body = markdown(fm[2].splitlines(), mistakes)
     return {
         **{k: meta[k] for k in ("title", "subject", "description")},
         "date": m[1],
+        "order": int(meta.get("order", "1")),
         "url": f"/cfp/{path.stem}/",
         "slug": path.stem,
         "body": body,
@@ -332,6 +335,7 @@ def main():
             posts.append(load_post(path, subjects))
         except BuildError as e:
             raise BuildError(f"{path.name}: {e}") from None
+    posts.sort(key=lambda p: (p["date"], p["order"]), reverse=True)
 
     top_path = ROOT / "index.html"
     top = top_path.read_text(encoding="utf-8")

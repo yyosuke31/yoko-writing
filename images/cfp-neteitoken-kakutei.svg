@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif" text-anchor="middle" fill="#333333">
+  <rect width="480" height="330" fill="#ffffff"/>
+  <rect x="8" y="8" width="284" height="262" fill="#eff7f6"/>
+  <rect x="292" y="8" width="180" height="262" fill="#f3f4f6"/>
+  <text x="150" y="32" font-size="16" font-weight="700" fill="#1f6d67">確定前：中身が入れ替わる</text>
+  <text x="382" y="32" font-size="16" font-weight="700">確定後：中身が固定</text>
+  <path d="M8 90H472" stroke="#b0402b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="16" y="82" font-size="15" font-weight="700" fill="#b0402b" text-anchor="start">極度額 1,000万円</text>
+  <rect x="24" y="162" width="72" height="108" fill="#2e8b84"/>
+  <rect x="204" y="126" width="72" height="144" fill="#2e8b84"/>
+  <rect x="306" y="126" width="72" height="144" fill="#6b7280"/>
+  <rect x="393" y="253" width="70" height="16" fill="#ffffff" stroke="#b0402b" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M8 270H472" stroke="#333333" stroke-width="2"/>
+  <path d="M292 44V270" stroke="#333333" stroke-width="3"/>
+  <g font-size="17" font-weight="700">
+    <text x="60" y="222" fill="#ffffff">600万</text><text x="150" y="238">0円</text><text x="240" y="204" fill="#ffffff">800万</text><text x="342" y="204" fill="#ffffff">800万</text>
+    <text x="428" y="224" fill="#b0402b">100万</text>
+  </g>
+  <text x="428" y="244" font-size="15" fill="#b0402b">対象外</text>
+  <text x="150" y="262" font-size="14">枠は残る</text>
+  <g font-size="15"><text x="60" y="292">借りる</text><text x="150" y="292">全部返す</text><text x="240" y="292">また借りる</text><text x="342" y="292">固定</text><text x="428" y="292">新しい借入</text></g>
+  <text x="284" y="318" text-anchor="start" font-size="16" font-weight="700">↑ ここで元本確定</text>
+</svg>
