@@ -11,6 +11,7 @@
 | GitHub | ソースコード管理・ホスティング | https://github.com/yyosuke31/yoko-writing |
 | GitHub Pages | サイト公開（静的HTML） | main ブランチから自動デプロイ |
 | ムームードメイン | ドメイン管理 | yoko-writing.com（自動更新設定を要確認） |
+| Google アナリティクス（GA4） | アクセス解析 | 測定ID: G-46PMNZ50YY。全ページの `<head>` にタグを設置（CFPページは `_tools/build.py` の `GA_TAG`） |
 | ~~ロリポップ~~ | ~~旧WordPressサーバー~~ | 2027/02/16 契約終了（解約済み） |
 | ~~Vercel~~ | ~~旧ホスティング~~ | 削除済み |
 

@@ -27,6 +27,17 @@ RECENT_COUNT = 5  # 「最近の投稿」の件数
 RECENT_CFP_MAX = 3  # そのうちCFP記事の上限（他ジャンルを埋もれさせない）
 CALLOUTS = {"mistake": "間違えたポイント", "point": "覚えること"}
 
+# GA4の計測タグ。既存記事とトップは各HTMLに直接書いてある
+GA_TAG = """    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-46PMNZ50YY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-46PMNZ50YY');
+    </script>
+"""
+
 esc = html.escape
 
 
@@ -217,7 +228,7 @@ def page(title, description, url, og_type, main, recent):
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{GA_TAG}    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{esc(title)} | YOKO-writing</title>
     <meta name="description" content="{esc(description)}" />
     <link rel="canonical" href="{SITE}{url}" />
