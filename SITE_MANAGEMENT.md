@@ -12,6 +12,7 @@
 | GitHub Pages | サイト公開（静的HTML） | main ブランチから自動デプロイ |
 | ムームードメイン | ドメイン管理 | yoko-writing.com（自動更新設定を要確認） |
 | Google アナリティクス（GA4） | アクセス解析 | 測定ID: G-46PMNZ50YY。全ページの `<head>` にタグを設置（CFPページは `_tools/build.py` の `GA_TAG`） |
+| Supabase | CFP学習トラッカーの記録の保存先（無料プラン） | 詳細は `_tracker/README.md` |
 | ~~ロリポップ~~ | ~~旧WordPressサーバー~~ | 2027/02/16 契約終了（解約済み） |
 | ~~Vercel~~ | ~~旧ホスティング~~ | 削除済み |
 
@@ -70,20 +71,9 @@ push後、GitHub Pagesが自動で再デプロイ（通常1〜2分）
 
 ## CFP学習トラッカー（/tracker/）
 
-自分専用のページ。ログインした本人の記録だけをSupabaseから読み書きする。検索には出ない設定（noindex）で、ブログからはリンクしない。
+自分専用のページ。画面はこのリポジトリ、記録はSupabaseにある。どこに何が入っているか、困ったときの対処は `_tracker/README.md` を見る。
 
-| ファイル | 役割 |
-|---|---|
-| `tracker/index.html` | 画面 |
-| `tracker/db.js` | ログインと保存 |
-| `tracker/config.js` | SupabaseのURLとPublishable key（公開してよい値だけ） |
-| `tracker/supabase-2.120.0.js` | supabase-js（MITライセンス）をそのまま置いたもの |
-| `_tracker/schema.sql` | 保存先の表とアクセス制限。SupabaseのSQL Editorで1回実行する |
-
-- **Secret keyとパスワードは、このリポジトリに書かない。**
-- 問題集の一覧、メモ、バックアップのファイルもコミットしない。データはSupabaseにだけ置く。
-- Supabaseの無料プランは、1週間ほど使わないとプロジェクトが停止する。開けなくなったら、Supabaseの管理画面で再開する。
-- 停止が長引くと再開できなくなるので、「データ」→「バックアップを保存」でときどき手元に残す。
+**パスワード、Secret key、問題集の一覧、バックアップのファイルはコミットしない。**
 
 ---
 
@@ -113,7 +103,7 @@ yoko-blog-deploy/
 │   └── cfp.css                    # CFP学習ログ用のCSS
 ├── _cfp/                          # CFP記事の元データ（サイトには出ない）
 ├── tracker/                       # 自分用のCFP学習トラッカー
-├── _tracker/schema.sql            # トラッカーの保存先の定義（サイトには出ない）
+├── _tracker/                      # トラッカーの自分用メモと保存先の定義（サイトには出ない）
 ├── _tools/build.py                # CFP記事の生成スクリプト
 ├── cfp/                           # 自動生成されたCFPページ
 ├── _weekly/weeks.json            # まとめ記事を公開した週の記録
