@@ -67,6 +67,25 @@ push後、GitHub Pagesが自動で再デプロイ（通常1〜2分）
 
 ---
 
+## CFP学習トラッカー（/tracker/）
+
+自分専用のページ。ログインした本人の記録だけをSupabaseから読み書きする。検索には出ない設定（noindex）で、ブログからはリンクしない。
+
+| ファイル | 役割 |
+|---|---|
+| `tracker/index.html` | 画面 |
+| `tracker/db.js` | ログインと保存 |
+| `tracker/config.js` | SupabaseのURLとPublishable key（公開してよい値だけ） |
+| `tracker/supabase-2.120.0.js` | supabase-js（MITライセンス）をそのまま置いたもの |
+| `_tracker/schema.sql` | 保存先の表とアクセス制限。SupabaseのSQL Editorで1回実行する |
+
+- **Secret keyとパスワードは、このリポジトリに書かない。**
+- 問題集の一覧、メモ、バックアップのファイルもコミットしない。データはSupabaseにだけ置く。
+- Supabaseの無料プランは、1週間ほど使わないとプロジェクトが停止する。開けなくなったら、Supabaseの管理画面で再開する。
+- 停止が長引くと再開できなくなるので、「データ」→「バックアップを保存」でときどき手元に残す。
+
+---
+
 ## リポジトリのファイル構成
 
 ```
@@ -78,6 +97,8 @@ yoko-blog-deploy/
 │   ├── article.css                # 全記事共通のCSS
 │   └── cfp.css                    # CFP学習ログ用のCSS
 ├── _cfp/                          # CFP記事の元データ（サイトには出ない）
+├── tracker/                       # 自分用のCFP学習トラッカー
+├── _tracker/schema.sql            # トラッカーの保存先の定義（サイトには出ない）
 ├── _tools/build.py                # CFP記事の生成スクリプト
 ├── cfp/                           # 自動生成されたCFPページ
 ├── images/                        # アイキャッチ画像

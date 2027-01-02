@@ -2,3 +2,5 @@
 __pycache__/
 # Obsidianの生メモ置き場（リポジトリは公開なのでコミットしない）
 /_memo/
+# トラッカーのバックアップ
+cfp-tracker-*.json

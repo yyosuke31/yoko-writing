@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>CFP学習トラッカー</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="CFPトラッカー">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1918);--ink:light-dark(#17211f,#e8efed);--sub:light-dark(#53615e,#a3b3af);--line:light-dark(#d5dfdd,#2c3c39);--zone:light-dark(#eef5f3,#172422);--teal:light-dark(#1f6d67,#7cc9c0);--on:light-dark(#fff,#0f1918);--red:light-dark(#b0402b,#f19a86);--amb:light-dark(#8a5a00,#f0c060);--band:light-dark(#174f4b,#123b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15}h2{font-size:22px;line-height:1.3}h3{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.band{padding:28px max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.sp{justify-content:space-between}
+.sub{color:var(--sub);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:500}
+button.go{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:700}
+button.tx{border:0;background:none;padding:8px;color:var(--teal);font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+textarea{min-height:120px;resize:vertical}label{display:block;font-size:14px;font-weight:500}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+label.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.ck input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--teal)}
+.top{background:var(--band);color:#fff}.top button{background:none;color:#fff;border-color:#ffffff80}.top :focus-visible{outline-color:#fff}
+#exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px 40px;margin-top:22px}
+#exams .d{font-size:18px;font-weight:700}#exams .d b{font-size:52px;line-height:1.1;margin:0 4px;font-variant-numeric:tabular-nums}
+#exams p{font-size:14px}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.top .bar{background:#ffffff38;margin:8px 0}.top .bar i{background:#fff}
+.zone{background:var(--zone)}#add{display:grid;grid-template-columns:3fr 1.5fr .8fr .8fr auto;gap:12px;align-items:end;margin-top:14px}
+#tasks>li,#done>li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) auto;gap:8px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.left{font-weight:700}.left b{font-size:26px;color:var(--teal);font-variant-numeric:tabular-nums;margin:0 2px}
+.acts{display:flex;gap:4px;align-items:center}
+details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;font-weight:500}
+#days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:560px;margin:14px 0}#days li{text-align:center;font-size:13px;color:var(--sub)}
+#days i{display:grid;place-items:center;height:30px;border-radius:6px;background:var(--zone);font-style:normal}#days i.on{background:var(--teal);color:var(--on);font-weight:700}
+.filters{display:grid;grid-template-columns:2fr 1.3fr auto;gap:12px;align-items:end;margin-bottom:20px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;border-top:1px solid var(--line);padding:14px 0}
+.day li+li{margin-top:16px}.memo{white-space:pre-wrap;overflow-wrap:anywhere;max-width:44em}.rev{color:var(--red);font-weight:700;font-size:14px}
+.empty{padding:24px 0;border-top:1px solid var(--line)}.empty div{margin-top:12px}
+dialog{width:min(520px,calc(100vw - 24px));border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:14px;margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#note{background:var(--red);color:var(--on);padding:10px max(5vw,16px);font-weight:500}
+#login form{display:grid;gap:14px;max-width:380px;margin-top:22px}#loginMsg{color:var(--red);font-weight:500}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 16px;display:flex;align-items:center;gap:12px;min-height:48px;z-index:5}#toast button{background:none;border:0;color:inherit;text-decoration:underline;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:8px 14px}.seg [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:700}
+#psum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px 40px;align-items:center;margin:18px 0;padding:16px 0;border-block:1px solid var(--line)}
+#psum .left b{font-size:48px;line-height:1.1}.sr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}.sr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sr .bar{display:flex}.bar .o{background:var(--teal)}.bar .t{background:var(--amb)}.bar .x{background:var(--red)}
+.row label{white-space:nowrap}#rgL select,#ps{width:auto}
+.tools{display:grid;gap:10px;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+#grid button{display:grid;grid-template-rows:20px 30px 18px;justify-items:center;align-items:center;padding:4px 2px;line-height:1;font-size:13px;touch-action:manipulation;font-variant-numeric:tabular-nums}
+#grid b{font-size:26px;line-height:1}#grid small{font-size:13px;color:var(--sub);white-space:nowrap}
+#grid .s{background:var(--zone);border-style:dashed;color:var(--sub)}#grid .o{border-color:var(--teal)}#grid .o b{color:var(--teal)}#grid .t{border-color:var(--amb)}#grid .t b{color:var(--amb)}#grid .x{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}#grid .x b{color:var(--red)}
+[hidden]{display:none!important}
+@media(max-width:760px){#psum{grid-template-columns:minmax(0,1fr)}#grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}.seg button{padding:8px 11px}#add{grid-template-columns:1fr 1fr}#add label:nth-child(-n+2),#add button{grid-column:1/-1}#tasks>li,#done>li{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:1fr;gap:6px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.day>div{display:flex;justify-content:space-between;align-items:center}}
+</style></head><body>
+<main id="login" class="band" hidden><div class="in"><h1>CFP学習トラッカー</h1><form id="loginForm"><label>メールアドレス<input id="email" type="email" autocomplete="username" required></label><label>パスワード<input id="password" type="password" autocomplete="current-password" required></label><button class="go" id="loginBtn">ログイン</button><p id="loginMsg" role="alert"></p></form></div></main>
+<div id="app" hidden>
+<p id="note" role="status" hidden></p>
+<header class="band top"><div class="in"><div class="row sp"><h1>CFP学習トラッカー</h1><div class="row"><button id="setBtn">試験日を変更</button><button id="dataBtn">データ</button></div></div><div id="exams"></div></div></header>
+<main id="main">
+<section class="band"><div class="in"><div class="row sp"><h2>問題ごとの記録</h2><button class="tx" id="bookBtn">問題数を変更</button></div>
+<div class="row" style="margin-top:12px"><div class="seg" id="sgS" role="group" aria-label="課目"></div><div class="seg" id="sgR" role="group" aria-label="周"></div></div>
+<div id="noBook" class="empty" style="margin-top:16px" hidden><p>この課目の問題数を登録すると、番号ごとに○△×を付けられます。</p><div><button class="go" id="bookNew">問題数を登録</button></div></div>
+<div id="pbody" hidden><div id="psum"></div>
+<div class="row"><div class="seg" id="sgF" role="group" aria-label="表示する問題"></div><label class="row" style="flex-wrap:nowrap" id="rgL">番号<select id="rg" style="margin:0"></select></label><label class="row" style="flex-wrap:nowrap">頻度<select id="ps" style="margin:0"><option value="">すべて</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option><option value="0">★なし</option></select></label></div>
+<div class="tools"><div class="seg" id="sgM" role="group" aria-label="タップで付ける印"></div></div>
+<p class="sub" id="phint" style="margin-bottom:10px"></p><div id="grid"></div></div></div></section>
+<section class="band zone"><div class="in"><h2>やることを追加</h2>
+<form id="add"><label>内容<input id="aTitle" name="title" required maxlength="120" placeholder="例：不動産 過去問 2025年度第2回"></label>
+<label>課目<select id="aSubject" name="subject"></select></label>
+<label>量<input id="aTotal" name="total" type="number" inputmode="decimal" min="0.1" step="any" value="50" required></label>
+<label>単位<input id="aUnit" name="unit" list="units" value="問" maxlength="8" required></label>
+<button class="go">追加</button></form><datalist id="units"><option>問<option>ページ<option>章<option>回<option>本</datalist></div></section>
+<section class="band"><div class="in"><div class="row sp" style="margin-bottom:14px"><h2>残っていること</h2><span id="count" class="sub"></span></div><ul id="tasks"></ul><details id="doneBox" hidden><summary id="doneSum"></summary><ul id="done"></ul></details></div></section>
+<section class="band"><div class="in"><h2>勉強ログ</h2><p class="sub">直近2週間の記録件数</p><ol id="days" style="padding:0;list-style:none"></ol>
+<div class="filters"><label>メモを検索<input id="q" type="search"></label><label>課目<select id="fs"></select></label><label class="ck"><input id="fr" type="checkbox">要復習だけ</label></div>
+<div id="logs"><p class="sub">読み込んでいます…</p></div><button id="more" hidden>もっと見る</button></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp" class="sub"></p><form id="df"></form></dialog>
+<div id="toast" role="status" hidden></div>
+</div>
+<script src="supabase-2.120.0.js"></script><script src="config.js"></script><script src="db.js"></script>
+<script>{
+const $=i=>document.getElementById(i),S=["金融資産運用設計","不動産運用設計","ライフプランニング・リタイアメントプランニング","リスクと保険","タックスプランニング","相続・事業承継設計"],SO=[...S,"その他"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),num=x=>+(+x||0).toFixed(2);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),today=()=>iso(new Date());
+const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)},until=s=>Math.round((pd(s)-pd(today()))/864e5);
+const fd=s=>{const d=pd(s);return isNaN(d)?String(s):`${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`};
+const opts=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
+const vals=f=>Object.fromEntries([...f.elements].filter(e=>e.name).map(e=>[e.name,e.type=="checkbox"?e.checked:e.value]));
+const fill=(f,v)=>{for(const k in v||{}){const e=f.elements[k];if(e)e.type=="checkbox"?e.checked=v[k]:e.value=v[k]}};
+const G={o:"○",t:"△",x:"×"},stars=n=>"★".repeat(n||0),MO=[["o","○"],["t","△"],["x","×"],["","消す"],["3","★★★"],["2","★★"],["1","★"],["s","対象外"],["d","詳細"]],FI=[["all","すべて"],["focus","重点復習"],["todo","未回答"]];
+let books={},probs={},ui={s:S[1],r:1,m:"o",f:"all",rg:"0",ps:""},gk="",chain={};
+try{Object.assign(ui,JSON.parse(localStorage.getItem("cfp-ui")||"{}"))}catch{}
+const keep=()=>{try{localStorage.setItem("cfp-ui",JSON.stringify(ui))}catch{}};
+const sid=s=>"s"+S.indexOf(s),P=(n,s=ui.s)=>({...books[sid(s)]?.list?.[n],...probs[sid(s)+"-"+n]}),book=(s=ui.s)=>books[sid(s)],mk=(p,r)=>G[p["m"+r]]?p["m"+r]:"";
+const before=(p,r)=>{for(let i=r-1;i>0;i--)if(mk(p,i))return mk(p,i);return""}; // 直前に解いた周の印
+const need=(p,r)=>r>1?before(p,r):mk(p,1),isFocus=(p,r)=>!p.skip&&/[tx]/.test(need(p,r));
+const misses=p=>[1,2,3].reduce((a,i)=>a+({x:2,t:1}[mk(p,i)]||0),0);
+const nums=s=>Array.from({length:Math.min(1000,+book(s)?.count||0)},(_,i)=>i+1);
+function stat(s,r){const b=book(s),c={0:{},1:{},2:{},3:{}};let sk=0;for(const k in c)c[k]={o:0,t:0,x:0,n:0};
+ for(const n of nums(s)){const p=P(n,s),m=mk(p,r);if(p.skip){sk++;continue}if(m){const k=c[p.star]?p.star:0;c[k][m]++;c[k].n++}}
+ const g=b.goal||{},tot=[1,2,3].reduce((a,k)=>a+(+g[k]||0),0);
+ const left=tot?Math.max(0,[1,2,3].reduce((a,k)=>a+Math.max(0,(+g[k]||0)-c[k].n),0)-c[0].n):Math.max(0,b.count-sk-[0,1,2,3].reduce((a,k)=>a+c[k].n,0));
+ return{c,g,tot:tot||b.count-sk,left}}
+const seg=(id,a,v)=>{const e=$(id);if(e.children.length!==a.length||[...e.children].some((b,i)=>b.dataset.v!==String(a[i][0])))e.innerHTML=a.map(([k,t])=>`<button data-v="${esc(k)}">${esc(t)}</button>`).join("");for(const b of e.children)b.setAttribute("aria-pressed",b.dataset.v===String(v))};
+function cell(b){const n=+b.dataset.n,p=P(n),m=mk(p,ui.r),q=before(p,ui.r),k=[m,q,p.star,p.memo?1:"",p.skip?1:""].join();if(b.dataset.k===k)return;b.dataset.k=k;b.className=m+(p.skip?" s":"");
+ b.innerHTML=`<span>${n}${p.memo?"*":""}</span><b>${G[m]||""}</b><small>${p.skip?"対象外":q?"前"+G[q]:stars(p.star)}</small>`;b.setAttribute("aria-label",`問題${n} ${stars(p.star)} ${p.skip?"対象外":m?G[m]:"未回答"}${q?" 前回"+G[q]:""}`)}
+function renderP(force){
+ if(!ready.b||!ready.p)return;
+ const subs=S.filter(s=>dates[s]||books[sid(s)]);if(!subs.includes(ui.s)&&subs.length)ui.s=subs[0];
+ seg("sgS",subs.map(s=>[s,s]),ui.s);const b=book();
+ $("noBook").hidden=!!b;$("pbody").hidden=!b;$("bookBtn").hidden=!b;$("sgR").hidden=!b;if(!b)return;
+ seg("sgR",[[1,"1周目"],[2,"2周目"],[3,"3周目"]],ui.r);seg("sgM",MO,ui.m);seg("sgF",FI,ui.f);
+ const st=stat(ui.s,ui.r),all=nums(),fo=all.filter(n=>isFocus(P(n),ui.r)),fl=fo.filter(n=>!mk(P(n),ui.r)).length;
+ $("psum").innerHTML=`<div><p class="left">${ui.r}周目 残り<b>${st.left}</b>問</p><p class="sub">対象${num(st.tot)}問</p><p>${ui.r>1?`重点復習 ${fo.length}問、うち残り${fl}問`:`△と×は${fo.length}問。2周目の重点復習に入ります。`}</p></div><div>${[3,2,1,0].filter(k=>+st.g[k]||st.c[k].n).map(k=>{const c=st.c[k],d=+st.g[k]||c.n,w=Math.max(d,c.n)||1;return`<div class="sr"><span>${stars(k)||"★なし"}</span><div class="bar">${["o","t","x"].map(m=>`<i class="${m}" style="width:${c[m]/w*100}%"></i>`).join("")}</div><span>${c.n}${k?` / ${num(d)}`:"問"}</span></div>`}).join("")}<p class="sub">緑が○、黄が△、赤が×</p></div>`;
+ const rs=[];for(let i=0;i<all.length;i+=50)rs.push([String(i/50),`${i+1}〜${Math.min(i+50,all.length)}`]);rs.push(["all","全部"]);
+ if(!rs.some(x=>x[0]===ui.rg))ui.rg="0";$("rg").innerHTML=rs.map(([k,t])=>`<option value="${k}"${k===ui.rg?" selected":""}>${t}</option>`).join("");$("rgL").hidden=ui.f!="all";$("ps").value=ui.ps;
+ $("phint").textContent=ui.m=="d"?"番号をタップすると、頻度、各周の印、メモを編集できます。":ui.m=="s"?"番号をタップすると、解かない問題として残りの数から外します。もう一度タップすると戻ります。":/[123]/.test(ui.m)?`番号をタップすると、出題頻度を${stars(+ui.m)}にします。`:`番号をタップすると、${ui.r}周目${ui.m?`に${G[ui.m]}を付けます`:"の印を消します"}。`;
+ const k=JSON.stringify([ui.s,ui.r,ui.f,ui.rg,ui.ps,all.length]);
+ if(force||k!==gk){gk=k;let L=all.filter(n=>ui.ps===""||(P(n).star||0)==ui.ps);
+  if(ui.f=="all"&&ui.rg!="all")L=L.filter(n=>Math.floor((n-1)/50)==ui.rg);
+  if(ui.f=="todo")L=L.filter(n=>!P(n).skip&&!mk(P(n),ui.r));
+  if(ui.f=="focus"){const w=n=>{const p=P(n);return(need(p,ui.r)=="x"?1e3:0)+misses(p)*10+(p.star||0)};L=L.filter(n=>isFocus(P(n),ui.r)).sort((a,b)=>w(b)-w(a)||a-b)}
+  $("grid").innerHTML=L.map(n=>`<button data-n="${n}"></button>`).join("")||`<p class="sub" style="grid-column:1/-1">${ui.f=="focus"?(ui.r>1?"前の周で△か×を付けた問題が、ここに優先順で並びます。":"△か×を付けた問題が、ここに並びます。"):"条件に合う問題はありません。"}</p>`}
+ for(const b of $("grid").querySelectorAll("button"))cell(b)}
+// 同じ問題への書き込みは順番に送る
+function putP(n,ch,s=ui.s){const id=sid(s)+"-"+n;if(!db){toast("まだ保存先につながっていません。");return Promise.resolve(false)}
+ const go=async()=>{try{await db.collection("problems").doc(id).update({subject:s,no:n,...ch});return true}catch{toast(`問題${n}を保存できませんでした。もう一度タップしてください。`);return false}};
+ return chain[id]=(chain[id]||Promise.resolve()).then(go)}
+function dataDlg(){
+ cur={kind:"data"};$("dh").textContent="データ";$("dp").textContent="バックアップには、すべての記録とメモが入ります。";
+ $("df").innerHTML=`<button type="button" class="go" id="bk">バックアップを保存</button><label>バックアップを読み込む（ファイル）<input id="bkFile" type="file" accept=".json,application/json"></label><label>または、コピーした内容を貼り付け<textarea id="bkText"></textarea></label><p class="sub" id="bkMsg" role="status">同じ項目は読み込んだ内容で上書きされ、ほかの記録は残ります。</p><div class="row"><button id="bkGo">読み込む</button><button type="button" id="cancel">閉じる</button><button type="button" class="tx" id="out" style="margin-left:auto">ログアウト</button></div>`;
+ $("cancel").onclick=()=>$("dlg").close();$("out").onclick=()=>tracker.signOut();
+ $("bk").onclick=()=>{if(!tracker.ready()){$("bkMsg").textContent="読み込みが終わるまでお待ちください。";return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([tracker.backup()],{type:"application/json"}));a.download=`cfp-tracker-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$("bkMsg").textContent="保存しました。"};
+ $("dlg").showModal()}
+async function restore(){const f=$("bkFile").files[0],m=$("bkMsg");let rows;
+ try{rows=tracker.parseBackup(f?await f.text():$("bkText").value)}catch{m.textContent="バックアップとして読み取れませんでした。";return}
+ $("bkGo").disabled=true;m.textContent="読み込んでいます…";
+ try{await tracker.restore(rows);$("dlg").close();toast(`${rows.length}件を読み込みました。`)}catch{m.textContent="途中で保存できませんでした。もう一度お試しください。";$("bkGo").disabled=false}}
+let db=null,tasks=[],logs=[],dates={},ready={},shown=30,cur=null,tt,busy=false;
+$("aSubject").innerHTML=opts(SO,S[1]);$("fs").innerHTML="<option value=''>すべて</option>"+opts(SO);
+
+const prog=t=>{const d=num((+t.base||0)+logs.filter(l=>l.taskId===t.id).reduce((a,l)=>a+(+l.amount||0),0));return{d,left:Math.max(0,num(t.total-d)),p:t.total>0?Math.min(100,Math.max(0,d/t.total*100)):0}};
+const pace=(t,left)=>{const e=t.due||dates[t.subject];if(!e)return"";const n=until(e);if(n<0)return`期限（${fd(e)}）を過ぎています`;const w=Math.max(1,n/7);if(left<=1)return`${fd(e)}まで`;return`${fd(e)}まで、週${num(Math.ceil(left/w*10)/10)}${t.unit}ペース`};
+const info=l=>{const t=tasks.find(t=>t.id===l.taskId);return t?{...l,title:t.title,subject:t.subject,unit:t.unit}:l};
+
+const li=t=>{const{d,left,p}=prog(t);return`<li><div><h3>${esc(t.title)}</h3><p class="sub">${esc(t.subject)}</p></div><div><div class="row sp"><span class="left">${left?`残り<b>${left}</b>${esc(t.unit)}`:"完了"}</span><span class="sub">${d} / ${num(t.total)}${esc(t.unit)}（${Math.floor(p)}%）</span></div><div class="bar"><i style="width:${p}%"></i></div>${left?`<p class="sub">${esc(pace(t,left))}</p>`:""}</div><div class="acts"><button ${left?'class="go"':""} data-a="log" data-id="${esc(t.id)}">記録する</button><button class="tx" data-a="task" data-id="${esc(t.id)}">編集</button></div></li>`};
+
+function render(){
+ const ok=ready.t&&ready.l;
+ const ex=S.filter(s=>dates[s]).sort((a,b)=>dates[a]<dates[b]?-1:1);
+ $("exams").innerHTML=ex.length?ex.map(s=>{const n=until(dates[s]),ts=tasks.filter(t=>t.subject===s),ps=ts.map(prog),r=ps.filter(x=>x.left).length,bk=book(s)&&ready.p?stat(s,[1,2,3].find(r=>stat(s,r).left)||3):0,av=!ps.length&&bk?Math.floor((1-bk.left/(bk.tot||1))*100):ps.length?Math.floor(ps.reduce((a,x)=>a+x.p,0)/ps.length):0;
+  return`<div><h3>${esc(s)}</h3><p class="d">${n>0?`あと<b>${n}</b>日`:n?"試験終了":"<b>今日</b>が試験"}</p><div class="bar"><i style="width:${av}%"></i></div><p>${!ok?"読み込み中":ts.length?`平均達成率 ${av}%、残り${r}件`:book(s)?"試験日":"やることは未登録"}　${fd(dates[s])}</p>${book(s)&&ready.p?(()=>{const r=[1,2,3].find(r=>stat(s,r).left)||3,x=stat(s,r);return`<p>問題集 ${r}周目、残り${x.left} / ${num(x.tot)}問</p>`})():""}</div>`}).join(""):`<p>${ready.s?"「試験日を変更」から受験する課目の日付を入れると、残り日数が出ます。":"読み込んでいます…"}</p>`;
+ renderP();
+ if(!ok)return;
+ const key=t=>(t.due||dates[t.subject]||"9999")+(t.created||""),all=[...tasks].sort((a,b)=>key(a)<key(b)?-1:1),open=all.filter(t=>prog(t).left),dn=all.filter(t=>!prog(t).left);
+ $("count").textContent=tasks.length?`残り${open.length}件 / 全${tasks.length}件`:"";
+ $("tasks").innerHTML=open.map(li).join("")||`<li class="empty" style="display:block">${tasks.length?"登録したやることは、すべて完了しました。":"上の欄に「過去問 50問」のように入れると、ここに残りの量が出ます。"}</li>`;
+ $("doneBox").hidden=!dn.length;$("doneSum").textContent=`完了したもの（${dn.length}件）`;$("done").innerHTML=dn.map(li).join("");
+ $("days").innerHTML=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=iso(d),n=logs.filter(l=>l.date===k).length;return`<li><i class="${n?"on":""}" aria-label="${fd(k)} ${n}件">${n||""}</i>${d.getDate()}</li>`}).join("");
+ const q=$("q").value.trim().toLowerCase(),fs=$("fs").value,fr=$("fr").checked;
+ const L=logs.map(info).filter(l=>(!fs||l.subject===fs)&&(!fr||l.review)&&(!q||(l.title+" "+(l.memo||"")).toLowerCase().includes(q))).sort((a,b)=>(a.date+a.created<b.date+b.created?1:-1));
+ const g={};L.slice(0,shown).forEach(l=>(g[l.date]??=[]).push(l));
+ $("logs").innerHTML=Object.keys(g).map(k=>`<div class="day"><div><h3>${esc(fd(k))}</h3><button class="tx" data-a="copy" data-id="${esc(k)}">この日をコピー</button></div><ul>${g[k].map(l=>`<li><div class="row sp"><div><h3>${esc(l.title)}　${num(l.amount)?num(l.amount)+esc(l.unit):""}</h3><p class="sub">${esc(l.subject)}${l.review?' <span class="rev">要復習</span>':""}</p></div><div class="acts">${l.review?`<button class="tx" data-a="ok" data-id="${esc(l.id)}">復習した</button>`:""}<button class="tx" data-a="elog" data-id="${esc(l.id)}">編集</button></div></div>${l.memo?`<p class="memo">${esc(l.memo)}</p>`:""}</li>`).join("")}</ul></div>`).join("")||`<p class="empty sub">${logs.length?"条件に合う記録はありません。":"まだ記録はありません。やることの「記録する」を押すと、ここに残ります。"}</p>`;
+ $("more").hidden=L.length<=shown;
+}
+function toast(m,undo){clearTimeout(tt);const t=$("toast");t.textContent=m;if(undo){const b=document.createElement("button");b.textContent="元に戻す";b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?9000:4000)}
+const note=m=>{$("note").textContent=m||"";$("note").hidden=!m};
+async function write(f){ // 保存できたら true
+ if(!db){toast("まだ保存先につながっていません。入力は消えていません。");return false}
+ if(busy)return false;busy=true;
+ try{await f();return true}catch(e){toast("保存できませんでした。少し待って、もう一度お試しください。");return false}finally{busy=false}}
+const strip=({id,...r})=>r;
+
+function openDlg(kind,id,v){
+ const t=tasks.find(x=>x.id===id),l=logs.find(x=>x.id===id);let h="",p="",b="",del="";
+ if(kind=="log"){if(!t)return;const r=prog(t);h="進んだ分を記録";p=`${t.title}（残り${r.left}${t.unit}）`}
+ if(kind=="elog"){if(!l)return;h="記録を編集";p=info(l).title}
+ if(/log/.test(kind)){const u=info(l||{}).unit||t?.unit||"";
+  b=`<div class="two"><label>進んだ量（${esc(u)}）<input id="lAmount" name="amount" type="number" inputmode="decimal" min="0" step="any" required value="${l?num(l.amount):""}"></label><label>日付（空欄なら今日）<input id="lDate" name="date" type="date" value="${esc(l?.date)}"></label></div>${t?`<button type="button" id="rest">残り全部（${prog(t).left}${esc(t.unit)}）を入れる</button>`:""}<label>メモ、つまずいたこと<textarea id="lMemo" name="memo" maxlength="20000" placeholder="何を間違えたか、なぜ間違えたか、次はどう解くか">${esc(l?.memo)}</textarea></label><label class="ck"><input id="lReview" name="review" type="checkbox"${l?.review?" checked":""}>要復習にする</label>`;del=l}
+ if(kind=="task"){if(!t)return;h="やることを編集";del=t;
+  b=`<label>内容<input id="tTitle" name="title" required maxlength="120" value="${esc(t.title)}"></label><label>課目<select id="tSubject" name="subject">${opts(SO,t.subject)}</select></label><div class="two"><label>量<input id="tTotal" name="total" type="number" inputmode="decimal" min="0.1" step="any" required value="${num(t.total)}"></label><label>単位<input id="tUnit" name="unit" list="units" required maxlength="8" value="${esc(t.unit)}"></label><label>記録前に終えた量<input id="tBase" name="base" type="number" inputmode="decimal" min="0" step="any" value="${num(t.base)}"></label><label>期限（空欄なら試験日）<input id="tDue" name="due" type="date" value="${esc(t.due)}"></label></div>`}
+ if(kind=="book"){const k=book();h=k?"問題数を変更":"問題数を登録";p=ui.s;b=`<label>最後の問題番号<input id="bCount" name="count" type="number" inputmode="numeric" min="1" max="1000" step="1" required value="${k?num(k.count):""}"></label><p class="sub">解く予定の問題数（空欄でもかまいません）</p>${[3,2,1].map(i=>`<label>${stars(i)}<input id="bG${i}" name="g${i}" type="number" inputmode="numeric" min="0" max="1000" step="1" value="${esc(k?.goal?.[i])}"></label>`).join("")}`}
+ if(kind=="prob"){const q=P(id);h=`問題${id}`;p=[q.topic,q.page&&`${q.page}ページ`,q.try&&`レッツトライ（${q.try}試験）`].filter(Boolean).join("、")||ui.s;const sl=(n,l,a,v)=>`<label>${l}<select id="p_${n}" name="${n}">${a.map(([k,t])=>`<option value="${k}"${String(v??"")===k?" selected":""}>${t}</option>`).join("")}</select></label>`;
+  b=`<div class="two">${sl("star","出題頻度",[["","★なし"],["3","★★★"],["2","★★"],["1","★"]],q.star||"")}${[1,2,3].map(r=>sl("m"+r,r+"周目",[["","未回答"],["o","○"],["t","△"],["x","×"]],mk(q,r))).join("")}</div><label>メモ<textarea id="pMemo" name="memo" maxlength="20000" placeholder="間違えた理由、次に気をつけること">${esc(q.memo)}</textarea></label><label class="ck"><input id="pSkip" name="skip" type="checkbox"${q.skip?" checked":""}>対象外にする（解かない）</label>`}
+ if(kind=="set"){if(!ready.s){toast("読み込みが終わるまでお待ちください。");return}h="試験日";p="受験する課目だけ日付を入れてください。";b=S.map((s,i)=>`<label>${s}<input id="s${i}" name="s${i}" type="date" value="${esc(dates[s])}"></label>`).join("")}
+ cur={kind,id};$("dh").textContent=h;$("dp").textContent=p;
+ $("df").innerHTML=b+`<div class="row"><button class="go">保存</button><button type="button" id="cancel">やめる</button>${del?'<button type="button" class="tx" id="del" style="color:var(--red);margin-left:auto">削除</button>':""}</div>`;
+ if(kind=="prob"){const q=P(id);cur.was={star:q.star||0,m1:mk(q,1),m2:mk(q,2),m3:mk(q,3),memo:q.memo||"",skip:!!q.skip}}
+ fill($("df"),v);$("cancel").onclick=()=>$("dlg").close();
+ if($("rest"))$("rest").onclick=()=>$("lAmount").value=prog(tasks.find(x=>x.id===id)||t).left;
+ if($("del"))$("del").onclick=async()=>{const c=kind=="task"?"tasks":"logs",o=strip(del);if(await write(()=>db.collection(c).doc(id).delete())){$("dlg").close();toast(c=="tasks"?"削除しました。勉強ログは残ります。":"記録を削除しました。",()=>write(()=>db.collection(c).doc(id).set(o)))}};
+ if(!$("dlg").open)$("dlg").showModal();
+}
+$("dlg").addEventListener("close",()=>cur=null);
+$("df").onsubmit=async e=>{e.preventDefault();if(!cur)return;if(cur.kind=="data")return restore();const v=vals(e.target),{kind,id}=cur;let msg="保存しました。",undo;
+ const ok=await write(async()=>{
+  if(kind=="log"){const t=tasks.find(x=>x.id===id);if(!t)throw 0;const r=db.collection("logs").doc(),a=num(v.amount),left=Math.max(0,num(prog(t).left-a));await r.set({taskId:id,title:t.title,subject:t.subject,unit:t.unit,amount:a,date:v.date||today(),memo:v.memo.trim(),review:v.review,created:new Date().toISOString()});msg=left?`記録しました。残り${left}${t.unit}です。`:"記録しました。これで完了です。";undo=()=>write(()=>r.delete())}
+  if(kind=="elog")await db.collection("logs").doc(id).update({amount:num(v.amount),date:v.date||today(),memo:v.memo.trim(),review:v.review});
+  if(kind=="task")await db.collection("tasks").doc(id).update({title:v.title.trim(),subject:v.subject,total:num(v.total),unit:v.unit.trim(),base:num(v.base),due:v.due});
+  if(kind=="book")await db.collection("books").doc(sid(ui.s))[book()?"update":"set"]({subject:ui.s,count:Math.round(+v.count),goal:{1:+v.g1||0,2:+v.g2||0,3:+v.g3||0}});
+  if(kind=="prob"){const o=cur.was,n={star:+v.star||0,m1:v.m1,m2:v.m2,m3:v.m3,memo:v.memo.trim(),skip:v.skip},ch=Object.fromEntries(Object.entries(n).filter(([k,x])=>x!==o[k]));if(Object.keys(ch).length&&!await putP(id,ch))throw 0}
+  if(kind=="set")await db.doc("meta/settings").set({dates:Object.fromEntries(S.map((s,i)=>[s,v["s"+i]]).filter(x=>x[1]))})});
+ if(ok){$("dlg").close();toast(msg,undo)}};
+$("add").onsubmit=async e=>{e.preventDefault();const v=vals(e.target);if(!v.title.trim())return;
+ if(await write(()=>db.collection("tasks").doc().set({title:v.title.trim(),subject:v.subject,total:num(v.total),unit:v.unit.trim(),base:0,due:"",created:new Date().toISOString()}))){$("aTitle").value="";$("aTitle").focus();toast(`追加しました。残り${num(v.total)}${v.unit}です。`)}};
+for(const[i,k]of[["sgS","s"],["sgR","r"],["sgF","f"],["sgM","m"]])$(i).onclick=e=>{const b=e.target.closest("button");if(!b)return;ui[k]=k=="r"?+b.dataset.v:b.dataset.v;if(k=="r")ui.f=ui.r>1?"focus":"all";keep();renderP(k!="m")};
+for(const i of["rg","ps"])$(i).onchange=()=>{ui[i]=$(i).value;keep();renderP(true)};
+$("bookBtn").onclick=$("bookNew").onclick=()=>openDlg("book");
+$("grid").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n,p=P(n),s=ui.s;if(ui.m=="d")return openDlg("prob",n);
+ if(ui.m=="s"){const on=!p.skip;if(await putP(n,{skip:on},s))toast(`問題${n}：${on?"対象外にしました":"対象に戻しました"}`,()=>putP(n,{skip:!on},s));return}
+ const st=/[123]/.test(ui.m),f=st?"star":"m"+ui.r,v=st?+ui.m:ui.m,old=p[f]??(st?0:"");if(old===v)return;
+ if(await putP(n,{[f]:v},s))toast(`問題${n}：${st?stars(v):v?G[v]:"印を消しました"}`,()=>putP(n,{[f]:old},s))};
+$("dataBtn").onclick=dataDlg;
+$("setBtn").onclick=()=>openDlg("set");
+$("main").addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,id}=b.dataset;
+ if(a=="ok"){if(await write(()=>db.collection("logs").doc(id).update({review:false})))toast("要復習を外しました。",()=>write(()=>db.collection("logs").doc(id).update({review:true})));return}
+ if(a=="copy"){const s=`# ${id} CFP学習メモ\n\n`+logs.filter(l=>l.date===id).map(info).sort((x,y)=>x.created<y.created?-1:1).map(l=>`## ${l.title}（${l.subject}）\n- 進んだ量：${num(l.amount)}${l.unit}${l.review?"\n- 要復習":""}\n\n${l.memo||""}`).join("\n\n");try{await navigator.clipboard.writeText(s);toast("コピーしました。")}catch{toast("コピーできませんでした。")}return}
+ openDlg(a,id)});
+for(const i of["q","fs","fr"])$(i).addEventListener("input",()=>{shown=30;render()});
+$("more").onclick=()=>{shown+=30;render()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+
+async function start(s){
+ fill($("add"),s?.add);Object.assign(ui,s?.ui);render();let want=s?.dlg;
+ const err=()=>{clearTimeout(late);note("保存先から読み込めません。通信状態と、Supabaseのプロジェクトが停止していないかを確認して、開き直してください。")};
+ let late;db=await tracker.open(err);if(!db)return;
+ late=setTimeout(()=>note("保存先にまだつながりません。"),10000);
+ const got=(k,snap)=>{if(!snap.metadata.fromCache){ready[k]=true;if(ready.t&&ready.l&&ready.s&&ready.b&&ready.p){clearTimeout(late);note("")}}else if(k!="s"&&!snap.empty)ready[k]=true;render();if(want&&ready.t&&ready.l&&ready.s&&ready.b&&ready.p){const w=want;want=null;openDlg(w.kind,w.id,w.v)}};
+ const rows=q=>q.docs.map(d=>({...d.data(),id:d.id}));
+ db.collection("tasks").onSnapshot(q=>{tasks=rows(q);got("t",q)},err);
+ db.collection("logs").onSnapshot(q=>{logs=rows(q);got("l",q)},err);
+ db.collection("books").onSnapshot(q=>{books=Object.fromEntries(rows(q).map(x=>[x.id,x]));got("b",q)},err);
+ db.collection("problems").onSnapshot(q=>{const first=!ready.p;probs=Object.fromEntries(rows(q).map(x=>[x.id,x]));got("p",q);if(first)renderP(true)},err);
+ db.doc("meta/settings").onSnapshot(d=>{dates=d.data()?.dates||{};got("s",d)},err);
+}
+start();
+}</script></body></html>
