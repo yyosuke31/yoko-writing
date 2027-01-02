@@ -77,7 +77,7 @@ dialog form{display:grid;gap:14px;margin-top:10px}.two{display:grid;grid-templat
 <label>単位<input id="aUnit" name="unit" list="units" value="問" maxlength="8" required></label>
 <button class="go">追加</button></form><datalist id="units"><option>問<option>ページ<option>章<option>回<option>本</datalist></div></section>
 <section class="band"><div class="in"><div class="row sp" style="margin-bottom:14px"><h2>残っていること</h2><span id="count" class="sub"></span></div><ul id="tasks"></ul><details id="doneBox" hidden><summary id="doneSum"></summary><ul id="done"></ul></details></div></section>
-<section class="band"><div class="in"><h2>勉強ログ</h2><p class="sub">直近2週間の記録件数</p><ol id="days" style="padding:0;list-style:none"></ol>
+<section class="band"><div class="in"><h2>勉強ログ</h2><p class="sub">直近2週間に○△×を付けた問題数。「記」は勉強ログだけの日です。</p><ol id="days" style="padding:0;list-style:none"></ol>
 <div class="filters"><label>メモを検索<input id="q" type="search"></label><label>課目<select id="fs"></select></label><label class="ck"><input id="fr" type="checkbox">要復習だけ</label></div>
 <div id="logs"><p class="sub">読み込んでいます…</p></div><button id="more" hidden>もっと見る</button></div></section>
 </main>
@@ -155,15 +155,18 @@ const li=t=>{const{d,left,p}=prog(t);return`<li><div><h3>${esc(t.title)}</h3><p 
 function render(){
  const ok=ready.t&&ready.l;
  const ex=S.filter(s=>dates[s]).sort((a,b)=>dates[a]<dates[b]?-1:1);
- $("exams").innerHTML=ex.length?ex.map(s=>{const n=until(dates[s]),ts=tasks.filter(t=>t.subject===s),ps=ts.map(prog),r=ps.filter(x=>x.left).length,bk=book(s)&&ready.p?stat(s,[1,2,3].find(r=>stat(s,r).left)||3):0,av=!ps.length&&bk?Math.floor((1-bk.left/(bk.tot||1))*100):ps.length?Math.floor(ps.reduce((a,x)=>a+x.p,0)/ps.length):0;
-  return`<div><h3>${esc(s)}</h3><p class="d">${n>0?`あと<b>${n}</b>日`:n?"試験終了":"<b>今日</b>が試験"}</p><div class="bar"><i style="width:${av}%"></i></div><p>${!ok?"読み込み中":ts.length?`平均達成率 ${av}%、残り${r}件`:book(s)?"試験日":"やることは未登録"}　${fd(dates[s])}</p>${book(s)&&ready.p?(()=>{const r=[1,2,3].find(r=>stat(s,r).left)||3,x=stat(s,r);return`<p>問題集 ${r}周目、残り${x.left} / ${num(x.tot)}問</p>`})():""}</div>`}).join(""):`<p>${ready.s?"「試験日を変更」から受験する課目の日付を入れると、残り日数が出ます。":"読み込んでいます…"}</p>`;
+ $("exams").innerHTML=ex.length?ex.map(s=>{const n=until(dates[s]),ps=tasks.filter(t=>t.subject===s).map(prog),left=ps.filter(x=>x.left).length;
+  const r=book(s)&&ready.p?[1,2,3].find(r=>stat(s,r).left)||3:0,x=r&&stat(s,r),pc=Math.floor(r?(1-x.left/(x.tot||1))*100:ps.length?ps.reduce((a,x)=>a+x.p,0)/ps.length:0);
+  const todo=!ps.length?"やることは未登録":left?`やること 残り${left}件`:"やることは完了";
+  return`<div><h3>${esc(s)}</h3><p class="d">${n>0?`あと<b>${n}</b>日`:n?"試験終了":"<b>今日</b>が試験"}</p><div class="bar"><i style="width:${pc}%"></i></div><p>${!ok?"読み込み中":r?`問題集 ${r}周目 ${pc}%（残り${x.left} / ${num(x.tot)}問）`:ps.length?`やることの達成率 ${pc}%`:""}</p><p>${ok?todo+"　":""}試験日 ${fd(dates[s])}</p></div>`}).join(""):`<p>${ready.s?"「試験日を変更」から受験する課目の日付を入れると、残り日数が出ます。":"読み込んでいます…"}</p>`;
  renderP();
  if(!ok)return;
  const key=t=>(t.due||dates[t.subject]||"9999")+(t.created||""),all=[...tasks].sort((a,b)=>key(a)<key(b)?-1:1),open=all.filter(t=>prog(t).left),dn=all.filter(t=>!prog(t).left);
  $("count").textContent=tasks.length?`残り${open.length}件 / 全${tasks.length}件`:"";
  $("tasks").innerHTML=open.map(li).join("")||`<li class="empty" style="display:block">${tasks.length?"登録したやることは、すべて完了しました。":"上の欄に「過去問 50問」のように入れると、ここに残りの量が出ます。"}</li>`;
  $("doneBox").hidden=!dn.length;$("doneSum").textContent=`完了したもの（${dn.length}件）`;$("done").innerHTML=dn.map(li).join("");
- $("days").innerHTML=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=iso(d),n=logs.filter(l=>l.date===k).length;return`<li><i class="${n?"on":""}" aria-label="${fd(k)} ${n}件">${n||""}</i>${d.getDate()}</li>`}).join("");
+ const solved={};for(const p of Object.values(probs))for(const r of[1,2,3])if(mk(p,r)&&p["d"+r])solved[p["d"+r]]=(solved[p["d"+r]]||0)+1;
+ $("days").innerHTML=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=iso(d),n=solved[k]||0,l=logs.filter(l=>l.date===k).length;return`<li><i class="${n||l?"on":""}" role="img" aria-label="${fd(k)} ${n}問、勉強ログ${l}件">${n||(l?"記":"")}</i>${d.getDate()}</li>`}).join("");
  const q=$("q").value.trim().toLowerCase(),fs=$("fs").value,fr=$("fr").checked;
  const L=logs.map(info).filter(l=>(!fs||l.subject===fs)&&(!fr||l.review)&&(!q||(l.title+" "+(l.memo||"")).toLowerCase().includes(q))).sort((a,b)=>(a.date+a.created<b.date+b.created?1:-1));
  const g={};L.slice(0,shown).forEach(l=>(g[l.date]??=[]).push(l));
@@ -205,7 +208,7 @@ $("df").onsubmit=async e=>{e.preventDefault();if(!cur)return;if(cur.kind=="data"
   if(kind=="elog")await db.collection("logs").doc(id).update({amount:num(v.amount),date:v.date||today(),memo:v.memo.trim(),review:v.review});
   if(kind=="task")await db.collection("tasks").doc(id).update({title:v.title.trim(),subject:v.subject,total:num(v.total),unit:v.unit.trim(),base:num(v.base),due:v.due});
   if(kind=="book")await db.collection("books").doc(sid(ui.s))[book()?"update":"set"]({subject:ui.s,count:Math.round(+v.count),goal:{1:+v.g1||0,2:+v.g2||0,3:+v.g3||0}});
-  if(kind=="prob"){const o=cur.was,n={star:+v.star||0,m1:v.m1,m2:v.m2,m3:v.m3,memo:v.memo.trim(),skip:v.skip},ch=Object.fromEntries(Object.entries(n).filter(([k,x])=>x!==o[k]));if(Object.keys(ch).length&&!await putP(id,ch))throw 0}
+  if(kind=="prob"){const o=cur.was,n={star:+v.star||0,m1:v.m1,m2:v.m2,m3:v.m3,memo:v.memo.trim(),skip:v.skip},ch=Object.fromEntries(Object.entries(n).filter(([k,x])=>x!==o[k]));for(const k of[1,2,3])if("m"+k in ch)ch["d"+k]=ch["m"+k]?today():"";if(Object.keys(ch).length&&!await putP(id,ch))throw 0}
   if(kind=="set")await db.doc("meta/settings").set({dates:Object.fromEntries(S.map((s,i)=>[s,v["s"+i]]).filter(x=>x[1]))})});
  if(ok){$("dlg").close();toast(msg,undo)}};
 $("add").onsubmit=async e=>{e.preventDefault();const v=vals(e.target);if(!v.title.trim())return;
@@ -215,8 +218,8 @@ for(const i of["rg","ps"])$(i).onchange=()=>{ui[i]=$(i).value;keep();renderP(tru
 $("bookBtn").onclick=$("bookNew").onclick=()=>openDlg("book");
 $("grid").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n,p=P(n),s=ui.s;if(ui.m=="d")return openDlg("prob",n);
  if(ui.m=="s"){const on=!p.skip;if(await putP(n,{skip:on},s))toast(`問題${n}：${on?"対象外にしました":"対象に戻しました"}`,()=>putP(n,{skip:!on},s));return}
- const st=/[123]/.test(ui.m),f=st?"star":"m"+ui.r,v=st?+ui.m:ui.m,old=p[f]??(st?0:"");if(old===v)return;
- if(await putP(n,{[f]:v},s))toast(`問題${n}：${st?stars(v):v?G[v]:"印を消しました"}`,()=>putP(n,{[f]:old},s))};
+ const st=/[123]/.test(ui.m),f=st?"star":"m"+ui.r,v=st?+ui.m:ui.m,old=p[f]??(st?0:""),dk="d"+ui.r;if(old===v)return;
+ if(await putP(n,st?{[f]:v}:{[f]:v,[dk]:v?today():""},s))toast(`問題${n}：${st?stars(v):v?G[v]:"印を消しました"}`,()=>putP(n,st?{[f]:old}:{[f]:old,[dk]:p[dk]||""},s))};
 $("dataBtn").onclick=dataDlg;
 $("setBtn").onclick=()=>openDlg("set");
 $("main").addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,id}=b.dataset;
