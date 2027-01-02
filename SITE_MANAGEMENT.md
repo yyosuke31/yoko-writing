@@ -11,6 +11,7 @@
 | GitHub | ソースコード管理・ホスティング | https://github.com/yyosuke31/yoko-writing |
 | GitHub Pages | サイト公開（静的HTML） | main ブランチから自動デプロイ |
 | ムームードメイン | ドメイン管理 | yoko-writing.com（自動更新設定を要確認） |
+| Google アナリティクス（GA4） | アクセス解析 | 測定ID: G-46PMNZ50YY。全ページの `<head>` にタグを設置（CFPページは `_tools/build.py` の `GA_TAG`） |
 | ~~ロリポップ~~ | ~~旧WordPressサーバー~~ | 2027/02/16 契約終了（解約済み） |
 | ~~Vercel~~ | ~~旧ホスティング~~ | 削除済み |
 
@@ -86,6 +87,20 @@ push後、GitHub Pagesが自動で再デプロイ（通常1〜2分）
 
 ---
 
+## 週のまとめ記事（自動公開）
+
+毎週土曜20時ごろ（日本時間）に、日曜〜土曜の日付の記事をまとめた `/weekly/土曜の日付/` を自動で公開する。
+
+- 動かす設定は `.github/workflows/weekly.yml`、プログラムは `_tools/weekly.py`。`main` に入っているときだけ動く
+- 記事がない週は休む
+- 公開した週は `_weekly/weeks.json` に記録される。取り消すときは日付を消して `python3 _tools/build.py` を実行し、pushする
+- `weekly/` 以下は自動生成なので直接編集しない
+- 自動で `main` が更新されるので、手元で編集する前に `git pull` する
+- リポジトリの更新が60日ないと自動実行は止まる。GitHubのActions画面から再開できる
+- 止めたいときも、Actions画面でこのワークフローを無効にする
+
+---
+
 ## リポジトリのファイル構成
 
 ```
@@ -101,6 +116,8 @@ yoko-blog-deploy/
 ├── _tracker/schema.sql            # トラッカーの保存先の定義（サイトには出ない）
 ├── _tools/build.py                # CFP記事の生成スクリプト
 ├── cfp/                           # 自動生成されたCFPページ
+├── _weekly/weeks.json            # まとめ記事を公開した週の記録
+├── weekly/                        # 自動生成された週のまとめ
 ├── images/                        # アイキャッチ画像
 │   ├── Cover.jpg                  # article-history_arsenal用
 │   ├── Cover.png                  # threelions-euro2024用

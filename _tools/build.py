@@ -8,14 +8,16 @@ _cfp/posts/*.md と _cfp/status.json から次を更新する。
   - cfp/index.html                CFPの一覧ページ
   - index.html                    トップの「CFP試験の勉強記録」欄
   - 全ページの「最近の投稿」
-cfp/ 以下は毎回作り直すので、直接編集しない。
+  - weekly/<土曜の日付>/index.html  週のまとめ（_weekly/weeks.json にある週だけ）
+  - weekly/index.html             週のまとめの一覧
+cfp/ と weekly/ 以下は毎回作り直すので、直接編集しない。
 """
 import html
 import json
 import re
 import shutil
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +26,17 @@ TOP_COUNT = 3  # トップに出すCFP記事数
 RECENT_COUNT = 5  # 「最近の投稿」の件数
 RECENT_CFP_MAX = 3  # そのうちCFP記事の上限（他ジャンルを埋もれさせない）
 CALLOUTS = {"mistake": "間違えたポイント", "point": "覚えること"}
+
+# GA4の計測タグ。既存記事とトップは各HTMLに直接書いてある
+GA_TAG = """    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-46PMNZ50YY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-46PMNZ50YY');
+    </script>
+"""
 
 esc = html.escape
 
@@ -215,7 +228,7 @@ def page(title, description, url, og_type, main, recent):
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{GA_TAG}    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{esc(title)} | YOKO-writing</title>
     <meta name="description" content="{esc(description)}" />
     <link rel="canonical" href="{SITE}{url}" />
@@ -323,6 +336,70 @@ def replace_once(text, pattern, new, where):
     return text
 
 
+# ---------- 週のまとめ ----------
+
+def load_week(saturday, posts, others):
+    """日曜〜土曜の記事を古い順に集める。記事がない週は None。"""
+    end = date.fromisoformat(saturday)
+    if end.weekday() != 5:
+        raise BuildError(f"weeks.json: 土曜の日付ではありません: {saturday}")
+    start = end - timedelta(days=6)
+    in_week = [p for p in (others + posts)[::-1] if start.isoformat() <= p["date"] <= saturday]
+    in_week.sort(key=lambda p: p["date"])  # 同じ日の中では書いた順のまま
+    if not in_week:
+        return None
+    label = "学習" if all("subject" in p for p in in_week) else "更新"
+    return {
+        "date": saturday,
+        "url": f"/weekly/{saturday}/",
+        "title": f"今週の{label}まとめ（{start.month}/{start.day}〜{end.month}/{end.day}）",
+        "description": f"{start.year}年{start.month}月{start.day}日から{end.month}月{end.day}日までに書いた"
+                       f"{len(in_week)}本の記事のまとめです。",
+        "posts": in_week,
+    }
+
+
+def week_card(w, heading):
+    return (
+        f'        <article class="post-card"><div class="post-meta">'
+        f'<span class="category-badge">週のまとめ</span>{time_tag(w)}</div>'
+        f'<{heading} class="post-title"><a href="{w["url"]}">{esc(w["title"])}</a></{heading}>'
+        f'<p class="post-excerpt">{esc(w["description"])}</p></article>\n'
+    )
+
+
+def week_main(w):
+    items = "".join(
+        f'          <h3><a href="{p["url"]}">{esc(p["title"])}</a></h3>\n'
+        + (f'          <p>{esc(p["description"])}</p>\n' if "description" in p else "")
+        for p in w["posts"]
+    )
+    mistakes = "".join(
+        f'            <li><a href="{p["url"]}#mistake-{n}">{inline(title)}</a></li>\n'
+        for p in w["posts"] for n, title in enumerate(p.get("mistakes", []), 1)
+    )
+    if mistakes:
+        mistakes = (
+            "          <h2>今週間違えたポイント</h2>\n"
+            f'          <ul class="mistake-list">\n{mistakes}          </ul>\n'
+        )
+    return f"""      <article class="article-card" aria-label="週のまとめ">
+        <div class="post-meta">
+          <span class="category-badge">週のまとめ</span>
+          {time_tag(w)}
+        </div>
+        <h1 class="article-title">{esc(w["title"])}</h1>
+        <div class="article-body">
+          <p>今週は{len(w["posts"])}本の記事を書きました。</p>
+{mistakes}          <h2>今週の記事</h2>
+{items}        </div>
+        <nav class="pager" aria-label="週のまとめのリンク">
+          <a href="/weekly/">週のまとめ 一覧</a>
+        </nav>
+      </article>
+"""
+
+
 # ---------- 実行 ----------
 
 def main():
@@ -343,6 +420,9 @@ def main():
     top = replace_once(top, f"{start}.*?{end}", "", "index.html")
     others = load_other_posts(top)
 
+    saturdays = json.loads((ROOT / "_weekly/weeks.json").read_text(encoding="utf-8"))
+    weeks = [w for s in sorted(set(saturdays), reverse=True) if (w := load_week(s, posts, others))]
+
     # 全ページ分を組み立ててから書き込む（途中のエラーで半端に更新しない）
     writes = {}
     if posts:
@@ -350,6 +430,7 @@ def main():
             '        <div class="section-head"><h2>CFP®試験の勉強記録</h2>'
             '<a class="post-link" href="/cfp/">すべて見る</a></div>\n'
             + "".join(card(p, "h3") for p in posts[:TOP_COUNT])
+            + (week_card(weeks[0], "h3") if weeks else "")
             + '        <div class="section-head"><h2>サッカー・企業分析</h2></div>\n'
         )
         top = replace_once(top, f"{start}{end}", block, "index.html")
@@ -374,11 +455,26 @@ def main():
         "/cfp/", "website", index_main(posts, status), recent_items(posts, others, "/cfp/"),
     )
 
+    for w in weeks:
+        writes[ROOT / "weekly" / w["date"] / "index.html"] = page(
+            w["title"], w["description"], w["url"], "article",
+            week_main(w), recent_items(posts, others, w["url"]),
+        )
+    if weeks:
+        cards = "".join(week_card(w, "h2") for w in weeks)
+        writes[ROOT / "weekly/index.html"] = page(
+            "週のまとめ", "その週に書いた記事と、間違えたポイントのまとめです。", "/weekly/", "website",
+            '      <div class="cfp-index">\n        <h1 class="article-title">週のまとめ</h1>\n'
+            f"{cards}      </div>\n",
+            recent_items(posts, others, "/weekly/"),
+        )
+
     shutil.rmtree(ROOT / "cfp", ignore_errors=True)
+    shutil.rmtree(ROOT / "weekly", ignore_errors=True)
     for path, text in writes.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    print(f"完了: CFP記事 {len(posts)}本 / 既存記事 {len(others)}本")
+    print(f"完了: CFP記事 {len(posts)}本 / 既存記事 {len(others)}本 / 週のまとめ {len(weeks)}本")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+name: 週のまとめ記事
+
+on:
+  schedule:
+    # 日本時間の土曜20:07（混みやすい毎時0分を避ける）
+    - cron: "7 11 * * 6"
+  workflow_dispatch: # Actionsの画面から手動でも動かせる
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  weekly:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 _tools/weekly.py
+      - name: mainに追加して公開する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "追加する記事はありません"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add weekly digest"
+          git push origin main
+          # GITHUB_TOKEN でのpushではPagesの公開が始まらないので、明示的に依頼する
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
